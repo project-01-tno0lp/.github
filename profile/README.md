@@ -19,6 +19,19 @@ AWS の構築・運用・設計の相談を、複数の AI エージェントが
 上半分は開発時の体制(Claude Code の2つのチーム、社外の Codex、運用者)、下半分は稼働時にアプリの中で動く6つの AI 担当です。チーム2の構成は案のため、決まり次第、図を更新します。
 図の詳しい説明は、[aws-infra-01 の README](https://github.com/project-01-tno0lp/aws-infra-01#readme) にあります。
 
+## 変更を AWS に反映するまでの流れ
+[![project-01 変更を AWS に反映するまでの流れ](https://github.com/project-01-tno0lp/aws-infra-01/raw/main/docs/diagrams/approval-flow.svg)](https://github.com/project-01-tno0lp/aws-infra-01/blob/main/docs/diagrams/approval-flow.svg)
+
+AI が作った変更は、人間によるマージの承認と、環境ごとのデプロイの承認を経なければ AWS に反映されません。デプロイの承認は、AWS 側の認証の条件でも強制しています。
+
+## 設計書
+| 文書 | 内容 |
+|---|---|
+| [要件定義書(運用者向け)](https://github.com/project-01-tno0lp/aws-infra-01/blob/main/docs/operator/requirements-standard.md) | 要件定義書 v1.2 を、運用者が読みやすい形にまとめたもの |
+| [基本設計書(運用者向け)](https://github.com/project-01-tno0lp/aws-infra-01/blob/main/docs/operator/basic-design-standard.md) | 基本設計書 v1.2 を、一般的な企業の粒度に合わせて書き直したもの |
+
+正本(要件定義書・基本設計書の全文)は、aws-infra-01 の `docs/` にあります。
+
 ## リポジトリ
 | リポジトリ | 役割 |
 |---|---|
