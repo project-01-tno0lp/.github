@@ -19,6 +19,22 @@ AWS の構築・運用・設計の相談を、複数の AI エージェントが
 上半分は開発時の体制(Claude Code の2つのチーム、社外の Codex、運用者)、下半分は稼働時にアプリの中で動く6つの AI 担当です。チーム2の構成は案のため、決まり次第、図を更新します。
 図の詳しい説明は、[aws-infra-01 の README](https://github.com/project-01-tno0lp/aws-infra-01#readme) にあります。
 
+## 変更を AWS に反映するまでの流れ
+[![project-01 変更を AWS に反映するまでの流れ](https://github.com/project-01-tno0lp/aws-infra-01/raw/main/docs/diagrams/approval-flow.svg)](https://github.com/project-01-tno0lp/aws-infra-01/blob/main/docs/diagrams/approval-flow.svg)
+
+AI が作った変更は、自動検査を経て、人間が承認したときだけ AWS に反映されます。AI はマージもデプロイもできず、その制限は GitHub と AWS の両方で強制しています。
+
+- [承認とデプロイの流れ(詳細)](https://github.com/project-01-tno0lp/aws-infra-01/blob/main/docs/diagrams/governance-sequence.svg):手順を1つずつ追った図です
+- [想定するリスクと多層防御](https://github.com/project-01-tno0lp/aws-infra-01/blob/main/docs/diagrams/threat-defense.svg):AI の誤操作や秘密情報の漏えいなどのリスクを、どの層で防いでいるかをまとめた表です
+
+## 設計書
+| 文書 | 内容 |
+|---|---|
+| [要件定義書(標準版)](https://github.com/project-01-tno0lp/aws-infra-01/blob/main/docs/operator/requirements-standard.md) | 何を作るか、作らないか、いつ何ができあがるかを、人が読みやすい形にまとめたもの |
+| [基本設計書(標準版)](https://github.com/project-01-tno0lp/aws-infra-01/blob/main/docs/operator/basic-design-standard.md) | AWS の構成、お金の歯止め、安全の仕組みなどを、図とたとえで説明したもの |
+
+どちらも正本([要件定義書](https://github.com/project-01-tno0lp/aws-infra-01/blob/main/docs/requirements.md)・[基本設計書](https://github.com/project-01-tno0lp/aws-infra-01/blob/main/docs/basic-design.md))を要約した版です。内容に差がある場合は、正本を優先します。
+
 ## リポジトリ
 | リポジトリ | 役割 |
 |---|---|
